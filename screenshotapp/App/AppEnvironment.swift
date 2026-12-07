@@ -23,6 +23,7 @@ final class AppEnvironment: ObservableObject {
     private let screenshotShelfCoordinator: ScreenshotShelfPanelCoordinator
     private let dynamicIslandCoordinator: DynamicIslandPanelCoordinator
     private let scrollingCaptureCoordinator: ScrollingCapturePanelCoordinator
+    private let skillsWindowCoordinator: SkillsWindowCoordinator
 
     let settings: SettingsProviding
 
@@ -93,6 +94,10 @@ final class AppEnvironment: ObservableObject {
         screenshotShelfCoordinator = ScreenshotShelfPanelCoordinator(store: screenshotShelf)
         dynamicIslandCoordinator = DynamicIslandPanelCoordinator(store: dynamicIsland, panels: islandPanels)
         scrollingCaptureCoordinator = ScrollingCapturePanelCoordinator(store: scrollingCapture)
+        skillsWindowCoordinator = SkillsWindowCoordinator(model: islandPanels.skills) { [weak dynamicIsland] in
+            dynamicIsland?.collapse()
+        }
+        islandPanels.skills.presenter = skillsWindowCoordinator
         scrollingCapture.presenter = scrollingCaptureCoordinator
         dropShelf.presenter = dropShelfCoordinator
         screenRecorder.presenter = screenRecordingCoordinator
@@ -116,6 +121,9 @@ final class AppEnvironment: ObservableObject {
         screenshotShelf.pinDemoScreenshotIfRequested()
         screenshotShelf.annotateDemoScreenshotIfRequested()
         screenshotShelf.editDemoVideoIfRequested()
+        if UserDefaults.standard.bool(forKey: "DeskCastDemoSkillsWindow") {
+            skillsWindowCoordinator.showManager()
+        }
         await scrollingCapture.writeDemoFrameIfRequested()
         await DebugWindowSnapshot.writeIfRequested()
         #endif

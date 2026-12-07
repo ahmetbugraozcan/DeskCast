@@ -68,6 +68,7 @@ struct DynamicIslandView: View {
         .aiAgents: 300,
         .devices: 244,
         .computers: 214,
+        .skills: 262,
         .weather: 214
     ]
 

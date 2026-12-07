@@ -716,6 +716,7 @@ final class IslandPanelModels {
     let downloads = DownloadsViewModel()
     let devices = DevicesViewModel()
     let computers = WakeComputersViewModel()
+    let skills = SkillsViewModel()
     let weather = WeatherViewModel()
     let focus = FocusIndicatorMonitor()
     let agents = AgentActivityMonitor()

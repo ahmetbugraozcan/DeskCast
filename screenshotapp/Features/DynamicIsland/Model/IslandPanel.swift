@@ -21,6 +21,7 @@ enum IslandPanel: String, CaseIterable, Identifiable {
     case aiAgents
     case devices
     case computers
+    case skills
     case weather
 
     var id: String { rawValue }
@@ -45,6 +46,7 @@ enum IslandPanel: String, CaseIterable, Identifiable {
         case .aiAgents: "island.panel.aiAgents"
         case .devices: "island.panel.devices"
         case .computers: "island.panel.computers"
+        case .skills: "island.panel.skills"
         case .weather: "island.panel.weather"
         }
     }
@@ -68,6 +70,7 @@ enum IslandPanel: String, CaseIterable, Identifiable {
         case .aiAgents: "sparkles"
         case .devices: "battery.75percent"
         case .computers: "desktopcomputer"
+        case .skills: "wand.and.sparkles"
         case .weather: "cloud.sun.fill"
         }
     }
@@ -103,6 +106,7 @@ enum IslandPanel: String, CaseIterable, Identifiable {
         case .aiAgents: .g
         case .devices: .b
         case .computers: .l
+        case .skills: .x
         case .weather: .h
         }
     }

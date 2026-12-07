@@ -157,7 +157,7 @@ struct IslandExpandedView: View {
             TimerPanelView(timer: panels.timer, stopwatch: panels.stopwatch)
         case .camera:
             CameraPanelView(model: panels.camera)
-        case .downloads, .scratchpad, .aiAgents, .devices, .computers, .weather:
+        case .downloads, .scratchpad, .aiAgents, .devices, .computers, .skills, .weather:
             utilityPanelContent(panel)
         }
     }
@@ -179,6 +179,8 @@ struct IslandExpandedView: View {
             DevicesPanelView(model: panels.devices)
         case .computers:
             ComputersPanelView(model: panels.computers, openSettings: panels.actions.openSettings)
+        case .skills:
+            SkillsPanelView(model: panels.skills)
         case .weather:
             WeatherPanelView(model: panels.weather, openSettings: panels.actions.openSettings)
         default:

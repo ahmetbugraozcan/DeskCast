@@ -62,7 +62,7 @@ final class ClipboardHistoryViewModel: ObservableObject {
 
     /// Folds case and accents, and Turkish dotless ı to i, so "toplanti"
     /// finds "Toplantı" when typed on a keyboard without Turkish letters.
-    private static func searchKey(_ text: String) -> String {
+    static func searchKey(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
             .replacingOccurrences(of: "ı", with: "i")
     }
